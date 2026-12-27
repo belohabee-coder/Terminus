@@ -1,0 +1,24 @@
+name: Build Terminus IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - profile/iphone12-5-24b119
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app (unsigned)
+        run: |
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -scheme Terminus \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
